@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "boundary-validator": {
+      "command": "node",
+      "args": [
+        "tools/boundary-mcp/server.mjs"
+      ],
+      "env": {},
+      "disabled": true,
+      "autoApprove": [
+        "check_imports",
+        "list_public_api"
+      ]
+    }
+  }
+}

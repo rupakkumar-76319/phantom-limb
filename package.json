@@ -1,0 +1,21 @@
+{
+  "name": "phantom-limb",
+  "private": true,
+  "version": "0.0.1",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "check": "npm run typecheck && npm run lint && npm test && npm run scan:secrets",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:quick": "vitest run --changed",
+    "scan:secrets": "node tools/ci/scan-secrets.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

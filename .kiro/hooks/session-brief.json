@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-brief",
+      "description": "Show open tasks and git status at the start of every session so nothing is forgotten.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "git status --short && node tools/ci/open-tasks.mjs"
+      },
+      "timeout": 30,
+      "enabled": true
+    }
+  ]
+}

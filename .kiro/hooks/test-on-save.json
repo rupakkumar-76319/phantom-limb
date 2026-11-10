@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-on-save",
+      "description": "Run unit and property tests for the core whenever a core source file is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/limb-core/src/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npm run test:quick -w packages/limb-core"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

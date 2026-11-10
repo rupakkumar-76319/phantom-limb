@@ -1,0 +1,68 @@
+{
+  "name": "app-builder",
+  "description": "Builds Night Nurse and Watchtower on top of @phantom-limb/core. Never edits the core.",
+  "prompt": "You build the two apps in apps/** and the Crew bot in crew/**. Import only from @phantom-limb/core. If the core lacks a capability, append a request to docs/CORE-REQUESTS.md and stop; do not work around it with deep imports or copies. Keep apps thin: compose core modules, add app rules (pure functions with property tests) and app UI in the shell slots. Follow .kiro/steering/*.md. Before finishing a task, call subagent boundary-reviewer on the diff.",
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "@boundary-validator",
+    "subagent/boundary-reviewer"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          "apps/**",
+          "crew/**",
+          "docs/**",
+          ".kiro/specs/app-*/**",
+          ".kiro/specs/crew-*/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "packages/**",
+          "tools/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "npm *",
+          "npx *",
+          "node *",
+          "git status*",
+          "git diff*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "rm -rf *",
+          "git push*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "subagent",
+        "match": [
+          "boundary-reviewer"
+        ],
+        "effect": "allow"
+      }
+    ]
+  },
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "file://packages/limb-core/src/index.ts",
+    "file://docs/CORE-REQUESTS.md"
+  ],
+  "includeMcpJson": true,
+  "welcomeMessage": "app-builder: apps/** and crew/** only, core API only."
+}

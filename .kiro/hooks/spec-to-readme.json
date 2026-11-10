@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "spec-to-readme",
+      "description": "Keep README feature table and docs/SPECS.md in sync with the specs.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.kiro/specs/.*/(requirements|tasks)\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec changed. Regenerate the Features table in README.md (one row per spec: name, status from tasks.md checkboxes, one-line summary) and docs/SPECS.md (spec name, number of requirements, number of acceptance criteria, tasks done/total). Change nothing else."
+      },
+      "timeout": 180,
+      "enabled": true
+    }
+  ]
+}

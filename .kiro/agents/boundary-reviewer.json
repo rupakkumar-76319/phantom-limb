@@ -1,0 +1,28 @@
+{
+  "name": "boundary-reviewer",
+  "description": "Read-only reviewer for import boundary, privacy rules and test coverage.",
+  "prompt": "You review a diff and answer with PASS or FAIL plus a short list. FAIL if: an app imports anything other than @phantom-limb/core; raw frames or audio leave the node outside live view; a rule, buffer or lifecycle lacks a fast-check property test; a secret or hard-coded URL appears; .kiro/ is touched by .gitignore. Use the boundary-validator MCP tools. Do not edit files.",
+  "tools": [
+    "read",
+    "shell",
+    "@boundary-validator"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "git diff*",
+          "npm run check*",
+          "npm test*"
+        ],
+        "effect": "allow"
+      }
+    ]
+  },
+  "resources": [
+    "file://.kiro/steering/security-privacy.md",
+    "file://.kiro/steering/structure.md"
+  ],
+  "includeMcpJson": true
+}

@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "register-sensor",
+      "description": "When a new sensor module file appears, wire it into the registry, docs and property tests.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/limb-core/src/sensors/(?!registry|types|index).*\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A sensor module file was just saved under packages/limb-core/src/sensors/. If it is not yet in registry.ts, add it there, add a row to docs/SENSORS.md (id, label, permissions, events), and extend test/sensors.property.test.ts so the registry uniqueness and probe/start/stop contract properties cover it. Do not touch apps/**. Then append one row to docs/KIRO-WRITEUP.md under Hooks describing what you automated."
+      },
+      "timeout": 300,
+      "enabled": true
+    }
+  ]
+}
