@@ -12,7 +12,11 @@
 | Dec 2-3 | Write-up table filled with numbers, Devpost form complete, social post, blog live | submitted Dec 3 night IST |
 | Dec 4 | Buffer only | |
 
-## Kiro prompt sequence for day 1 (run inside Kiro IDE, agent template-keeper)
-1. "Read .kiro/steering and .kiro/specs/core-signalling. Generate design.md and tasks.md, then execute the tasks."
-2. Same for core-pairing, core-sensors, core-dashboard-shell.
-3. Switch to agent app-builder only after core wave 2.
+## Kickoff
+The full plan Kiro follows is `.kiro/steering/master-plan.md`. Open Kiro chat, choose the `template-keeper` agent, and paste:
+
+```
+#master-plan Read the master plan and all steering. We are at Phase 0. Execute Phase 0 completely, run every check, commit after each task, then write docs/STATUS.md and stop at GATE 0 for me.
+```
+
+At each later gate, paste: `#master-plan GATE <n> passed. Continue with Phase <n+1>.`
