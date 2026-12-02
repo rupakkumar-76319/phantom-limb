@@ -12,8 +12,8 @@ export const FALL_RULE: AlertRule = {
   cooldownMs: 30_000,
   channels: ['dashboard', 'telegram'],
   match(event) {
-    return event.sensor === undefined && (event as MLResult).type === 'pose' &&
-      (event as Extract<MLResult, { type: 'pose' }>).isDown
+    const e = event as MLResult
+    return e.type === 'pose' && e.isDown
   },
 }
 

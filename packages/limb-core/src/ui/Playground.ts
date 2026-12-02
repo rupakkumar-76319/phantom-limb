@@ -6,7 +6,7 @@
 import { injectGlobalStyles } from './styles.js'
 import { PairingHost } from '../pairing/PairingHost.js'
 
-const SIGNAL_BASE = import.meta.env['VITE_SIGNAL_URL'] ?? 'ws://localhost:8787'
+const SIGNAL_BASE: string = import.meta.env.VITE_SIGNAL_URL ?? 'ws://localhost:8787'
 const MAX_EVENTS = 200
 
 export class Playground {
@@ -15,7 +15,7 @@ export class Playground {
 
   constructor(private readonly container: HTMLElement) {
     injectGlobalStyles()
-    this.host = new PairingHost(SIGNAL_BASE as string)
+    this.host = new PairingHost(SIGNAL_BASE)
     this.render()
     void this.showQR()
     this.host.on((e) => {
@@ -51,7 +51,7 @@ export class Playground {
   }
 
   private async showQR(): Promise<void> {
-    const url = await this.host.getQRDataURL(SIGNAL_BASE as string)
+    const url = await this.host.getQRDataURL(SIGNAL_BASE)
     const img = this.container.querySelector<HTMLImageElement>('#qr')
     if (img) img.src = url
   }

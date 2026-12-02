@@ -15,7 +15,7 @@ export class MicSensor {
     // 4096 samples ≈ 256 ms at 16 kHz
     this.processor = this.ctx.createScriptProcessor(4096, 1, 1)
     this.processor.onaudioprocess = (ev) => {
-      const buf = ev.inputBuffer.getChannelData(0)!
+      const buf = ev.inputBuffer.getChannelData(0)
       // RMS
       let sum = 0
       for (let i = 0; i < buf.length; i++) sum += buf[i]! * buf[i]!

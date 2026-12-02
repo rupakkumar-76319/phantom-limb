@@ -4,10 +4,10 @@ export class GeoSensor {
   private watchId: number | null = null
   private intervalId = 0
 
-  async start(
+  start(
     config: SensorConfig['geo'] = {},
     onSample: (e: SensorEvent & { sensor: 'geo' }) => void
-  ): Promise<void> {
+  ): void {
     if (!navigator.geolocation) throw new Error('Geolocation not available')
 
     const emit = (pos: GeolocationPosition) => {

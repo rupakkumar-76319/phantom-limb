@@ -1,9 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access */
 /**
  * PersonDetector — MediaPipe Object Detector scoped to "person" class.
- * Lighter than full pose; used for zone presence checks in Watchtower.
  */
 
 import type { PersonResult } from './types.js'
+
+type Detection = { categories: Array<{ score: number }> }
 
 export class PersonDetector {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -11,14 +13,16 @@ export class PersonDetector {
   private stopped = false
 
   async load(): Promise<void> {
-    const { ObjectDetector, FilesetResolver } = await import(
+    const mp = await import(
       /* @vite-ignore */
+      // @ts-expect-error CDN ESM module, no types available
       'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.9/+esm'
-    )
-    const vision = await FilesetResolver.forVisionTasks(
-      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.9/wasm'
-    )
-    this.detector = await ObjectDetector.createFromOptions(vision, {
+    ) as { ObjectDetector: unknown; FilesetResolver: unknown }
+    const vision = await (mp.FilesetResolver as { forVisionTasks(url: string): Promise<unknown> })
+      .forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.9/wasm')
+    this.detector = await (mp.ObjectDetector as {
+      createFromOptions(vision: unknown, opts: unknown): Promise<unknown>
+    }).createFromOptions(vision, {
       baseOptions: {
         modelAssetPath:
           'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite',
@@ -34,11 +38,8 @@ export class PersonDetector {
     if (!this.detector || this.stopped) {
       return { type: 'person', ts, present: false, confidence: 0 }
     }
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment
-    const result = this.detector.detectForVideo(frame, ts)
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-    const detections = result.detections as Array<{ categories: Array<{ score: number }> }>
-    const best = detections
+    const result = this.detector.detectForVideo(frame, ts) as { detections: Detection[] }
+    const best = result.detections
       .flatMap((d) => d.categories)
       .sort((a, b) => b.score - a.score)[0]
 
@@ -52,7 +53,6 @@ export class PersonDetector {
 
   stop(): void {
     this.stopped = true
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
     this.detector?.close()
   }
 }

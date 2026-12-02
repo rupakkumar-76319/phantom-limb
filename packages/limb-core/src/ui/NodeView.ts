@@ -60,18 +60,18 @@ export class NodeView {
     })
   }
 
-  private async boot(): Promise<void> {
+  private boot(): void {
     // Check URL for auto-join params
     const params = new URLSearchParams(location.search)
     const room = params.get('room')
     const signal = params.get('signal') ?? 'ws://localhost:8787'
     if (room) {
-      await this.joinRoom(room, signal)
+      this.joinRoom(room, signal)
     }
   }
 
-  private async joinRoom(code: string, signalBase?: string): Promise<void> {
-    const base = signalBase ?? (import.meta.env['VITE_SIGNAL_URL'] as string | undefined) ?? 'ws://localhost:8787'
+  private joinRoom(code: string, signalBase?: string): void {
+    const base: string = signalBase ?? import.meta.env.VITE_SIGNAL_URL ?? 'ws://localhost:8787'
     this.node?.close()
     this.node = new PairingNode(code, base)
 

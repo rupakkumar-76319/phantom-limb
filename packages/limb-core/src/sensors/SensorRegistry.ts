@@ -33,7 +33,7 @@ export class SensorRegistry {
       case 'camera': await this.camera.start(config.camera, emit); break
       case 'mic':    await this.mic.start(config.mic, emit); break
       case 'motion': await this.motion.start(config.motion, emit); break
-      case 'geo':    await this.geo.start(config.geo, emit); break
+      case 'geo':    this.geo.start(config.geo, emit); break
       case 'battery': await this.battery.start(config.battery, emit); break
     }
     this.active.add(type)

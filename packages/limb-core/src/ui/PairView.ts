@@ -33,7 +33,7 @@ export class PairView {
     container.querySelector('#join-btn')!.addEventListener('click', () => {
       const code = (container.querySelector<HTMLInputElement>('#code-input')!.value ?? '').toUpperCase()
       if (code.length === 6) {
-        const base = import.meta.env['VITE_SIGNAL_URL'] as string | undefined ?? 'ws://localhost:8787'
+        const base: string = import.meta.env.VITE_SIGNAL_URL ?? 'ws://localhost:8787'
         location.replace(`/node?room=${code}&signal=${encodeURIComponent(base)}`)
       }
     })

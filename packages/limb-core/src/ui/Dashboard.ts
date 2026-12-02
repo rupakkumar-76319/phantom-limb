@@ -11,7 +11,7 @@ import { ALL_BUILTIN_RULES } from '../alerts/builtinRules.js'
 import type { FiredAlert } from '../alerts/types.js'
 import type { SensorEvent } from '../sensors/types.js'
 
-const SIGNAL_BASE = import.meta.env['VITE_SIGNAL_URL'] ?? 'ws://localhost:8787'
+const SIGNAL_BASE: string = import.meta.env.VITE_SIGNAL_URL ?? 'ws://localhost:8787'
 
 export class Dashboard {
   private host: PairingHost

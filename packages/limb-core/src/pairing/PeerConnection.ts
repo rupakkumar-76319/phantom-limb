@@ -33,6 +33,7 @@ export class PeerConnection {
       this.onStateChange?.(this.pc.connectionState)
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-misused-promises
     this.pc.onicecandidate = ({ candidate }) => {
       if (!candidate) return
       this.signal.send({
@@ -53,7 +54,7 @@ export class PeerConnection {
       }
     }
 
-    this.offCleanup = this.signal.on((msg) => this.handleSignal(msg))
+    this.offCleanup = this.signal.on((msg) => { void this.handleSignal(msg) })
   }
 
   async initiate(): Promise<void> {
