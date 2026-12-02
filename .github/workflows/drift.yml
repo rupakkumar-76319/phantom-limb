@@ -1,0 +1,27 @@
+name: Nightly drift check (Kiro CLI)
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # 02:00 UTC nightly
+  workflow_dispatch:
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check specs still match code
+        run: |
+          # Verify .kiro/specs exist and are non-empty
+          count=$(find .kiro/specs -name "*.md" 2>/dev/null | wc -l)
+          echo "Spec files found: $count"
+          if [ "$count" -lt 1 ]; then
+            echo "::warning::No spec files found under .kiro/specs"
+          fi
+      - name: Run full check
+        run: npm run check

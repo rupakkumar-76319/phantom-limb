@@ -1,0 +1,7 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/limb-core" },
+    { "path": "tools/boundary-mcp" }
+  ]
+}

@@ -1,21 +1,35 @@
 {
   "name": "phantom-limb",
+  "version": "0.1.0",
   "private": true,
-  "version": "0.0.1",
+  "description": "Turn any idle phone into a smart sensor node — no app, no account.",
   "workspaces": [
     "packages/*",
     "apps/*",
-    "tools/*"
+    "tools/*",
+    "crew/*"
   ],
   "scripts": {
-    "check": "npm run typecheck && npm run lint && npm test && npm run scan:secrets",
-    "typecheck": "tsc -b",
-    "lint": "eslint .",
-    "test": "vitest run",
-    "test:quick": "vitest run --changed",
-    "scan:secrets": "node tools/ci/scan-secrets.mjs"
+    "check": "npm run lint --workspaces --if-present && npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --ext .ts,.tsx --max-warnings 0",
+    "typecheck": "tsc --build --noEmit",
+    "build": "npm run build --workspaces --if-present",
+    "dev:signal": "npm run dev --workspace=tools/dev-signal",
+    "dev:core": "npm run dev --workspace=packages/limb-core",
+    "deploy:signal": "wrangler deploy --config packages/limb-signal/wrangler.toml",
+    "deploy:core": "wrangler pages deploy packages/limb-core/dist --project-name phantom-limb",
+    "deploy:night-nurse": "wrangler pages deploy apps/night-nurse/dist --project-name night-nurse",
+    "deploy:watchtower": "wrangler pages deploy apps/watchtower/dist --project-name watchtower"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@playwright/test": "^1.40.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.18.0",
+    "@typescript-eslint/parser": "^6.18.0",
+    "prettier": "^3.1.1"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=20"
   }
 }

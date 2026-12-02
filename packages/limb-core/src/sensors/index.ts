@@ -1,0 +1,7 @@
+export { SensorRegistry } from './SensorRegistry.js'
+export { CameraSensor } from './CameraSensor.js'
+export { MicSensor } from './MicSensor.js'
+export { MotionSensor } from './MotionSensor.js'
+export { GeoSensor } from './GeoSensor.js'
+export { BatterySensor } from './BatterySensor.js'
+export type { SensorEvent, SensorType, SensorConfig, SensorHandle } from './types.js'
